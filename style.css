@@ -207,3 +207,44 @@ footer{padding-top:42px;padding-bottom:42px}
  .art-stamp{top:14px;left:14px}
  .art-caption{right:14px;bottom:14px}
 }
+
+
+/* Shop category filters — crisp editorial typography */
+.shop-tools{align-items:center;gap:22px}
+.filters{display:flex;align-items:center;gap:8px;padding:6px;background:#e9e6de;border:1px solid #dedbd3;border-radius:999px}
+.filter{
+  position:relative;
+  border:1px solid transparent;
+  border-radius:999px;
+  background:transparent;
+  color:#625f59;
+  padding:12px 19px;
+  font-family:"Manrope",sans-serif;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1.45px;
+  line-height:1;
+  white-space:nowrap;
+  cursor:pointer;
+  transition:color .25s ease,background .25s ease,transform .25s ease,box-shadow .25s ease;
+}
+.filter:hover{background:rgba(255,255,255,.72);color:var(--black);transform:translateY(-1px);border-color:transparent}
+.filter.active{
+  background:var(--black);
+  color:#fff;
+  border-color:var(--black);
+  box-shadow:0 5px 14px rgba(16,17,19,.14);
+}
+.filter.active:after{content:"";display:inline-block;width:5px;height:5px;margin:0 0 1px 9px;border-radius:50%;background:var(--orange)}
+.search{border-radius:999px;padding:13px 18px;min-height:42px}
+.search:focus{outline:2px solid rgba(255,100,46,.35);border-color:var(--orange)}
+@media(max-width:760px){
+ .shop-tools{gap:15px}
+ .filters{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:5px}
+ .filter{padding:12px 5px;font-size:9px;letter-spacing:.8px;text-align:center}
+ .filter.active:after{width:4px;height:4px;margin-left:4px}
+}
+@media(max-width:420px){
+ .filter{font-size:8px;letter-spacing:.55px;padding:12px 2px}
+ .filter.active:after{display:none}
+}
