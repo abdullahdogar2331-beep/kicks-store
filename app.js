@@ -5,7 +5,16 @@ const PRODUCTS=[
 {id:"motion-grey",name:"MOTION GREY",category:"running",price:7890,tag:"LIGHTWEIGHT",desc:"A versatile sport-inspired sneaker for days that do not slow down.",image:"https://images.unsplash.com/photo-1637437757614-6491c8e915b5?auto=format&fit=crop&w=1400&q=85"},
 {id:"retro-blue",name:"RETRO BLUE 88",category:"classic",price:7490,tag:"KICKS PICK",desc:"Retro energy with a fresh colourway that works on repeat.",image:"https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=900&q=85"},
 {id:"court-black",name:"COURT BLACK PRO",category:"street",price:8990,tag:"LIMITED STYLE",desc:"An understated black pair with a strong streetwear attitude.",image:"https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=900&q=85"}
-];
+,
+{id:"pace-white",name:"PACE WHITE RUNNER",category:"running",price:8290,tag:"NEW ARRIVAL",desc:"A clean sport-inspired runner built for easy everyday styling.",image:"https://images.unsplash.com/photo-1460353581641-37baddab0fa2?auto=format&fit=crop&w=900&q=85"},
+{id:"cloud-step",name:"CLOUD STEP 2.0",category:"running",price:8990,tag:"COMFORT PICK",desc:"A modern running silhouette with a lightweight, athletic look.",image:"https://images.unsplash.com/photo-1495555961986-6d4c1ecb7be3?auto=format&fit=crop&w=900&q=85"},
+{id:"track-flex",name:"TRACK FLEX BLACK",category:"running",price:9490,tag:"SPORT EDIT",desc:"A bold black runner for active days and relaxed weekend fits.",image:"https://images.unsplash.com/photo-1551107696-57c7537083b3?auto=format&fit=crop&w=900&q=85"},
+{id:"urban-canvas",name:"URBAN CANVAS",category:"street",price:7790,tag:"STREET PICK",desc:"A versatile street sneaker with a laid-back everyday profile.",image:"https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=900&q=85"},
+{id:"night-shift",name:"NIGHT SHIFT HIGH",category:"street",price:9890,tag:"NEW DROP",desc:"A standout high-top inspired by classic street culture.",image:"https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=900&q=85"},
+{id:"court-brown",name:"COURT BROWN SUEDE",category:"street",price:8690,tag:"KICKS SELECT",desc:"A warm-toned street pair that adds texture to everyday outfits.",image:"https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=900&q=85"},
+{id:"clean-cut",name:"CLEAN CUT WHITE",category:"classic",price:6490,tag:"TIMELESS",desc:"An understated white sneaker that pairs effortlessly with daily looks.",image:"https://images.unsplash.com/photo-1495555961986-6d4c1ecb7be3?auto=format&fit=crop&w=900&q=85"},
+{id:"retro-cream",name:"RETRO CREAM LOW",category:"classic",price:7290,tag:"EVERYDAY ICON",desc:"A vintage-inspired low profile in an easy neutral colourway.",image:"https://images.unsplash.com/photo-1460353581641-37baddab0fa2?auto=format&fit=crop&w=900&q=85"},
+{id:"mono-leather",name:"MONO LEATHER LOW",category:"classic",price:8990,tag:"CLEAN ESSENTIAL",desc:"A minimal monochrome look made to stay in your rotation.",image:"https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=900&q=85"}];
 const money=n=>"Rs. "+Number(n).toLocaleString("en-PK");
 const getCart=()=>JSON.parse(localStorage.getItem("kicks-cart")||"[]");
 const saveCart=c=>{localStorage.setItem("kicks-cart",JSON.stringify(c));updateCount()};
