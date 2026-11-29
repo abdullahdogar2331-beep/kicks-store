@@ -259,3 +259,27 @@ footer{padding-top:42px;padding-bottom:42px}
 .bag-empty{position:relative;overflow:hidden;text-align:center;background:#eae7df;padding:85px 20px 55px}.bag-empty-mark{position:absolute;right:7%;top:-80px;font-family:"Archivo Black";font-size:300px;color:#111;opacity:.035;transform:rotate(-12deg)}.bag-empty .eyebrow{color:var(--orange);position:relative}.bag-empty h2{position:relative;font-family:"Archivo Black";font-size:clamp(55px,8vw,95px);line-height:.85;letter-spacing:-4px;margin:24px 0}.bag-empty h2 em{font-style:normal;color:var(--orange)}.bag-empty-copy{position:relative;max-width:390px;margin:0 auto 28px;color:#777;font-size:12px;line-height:1.9}.bag-empty .btn{position:relative}.bag-empty-foot{margin-top:55px;padding-top:18px;border-top:1px solid #d4d0c7;font-size:8px;font-weight:900;letter-spacing:2px;color:#89857e}
 @media(max-width:760px){.cart-page{padding-top:42px}.cart-page h1{font-size:76px;letter-spacing:-3px}.bag-toolbar{margin-bottom:18px}.bag-progress{padding:16px}.bag-progress-copy{flex-direction:column;gap:7px}.bag-layout{grid-template-columns:1fr;gap:25px}.bag-item{grid-template-columns:100px minmax(0,1fr) 85px;gap:13px;padding:18px 0}.bag-product-image{height:110px}.bag-product-category{font-size:7px;letter-spacing:.7px}.bag-product-info h3{font-size:11px;margin:7px 0}.bag-price>strong{font-size:10px}.bag-summary{position:static;padding:25px 21px}.bag-empty{padding:65px 18px 35px}.bag-empty-mark{font-size:190px;top:-35px}.bag-empty-foot{margin-top:40px}}
 @media(max-width:420px){.bag-item{grid-template-columns:82px minmax(0,1fr) 72px;gap:10px}.bag-product-image{height:92px}.bag-product-info h3{font-size:10px}.bag-price>strong{font-size:9px}.bag-price .remove{font-size:7px}.bag-qty button{width:26px;height:26px}.bag-qty span{min-width:25px}.bag-count-label{font-size:8px}}
+
+
+/* Bag interaction polish */
+.bag-item{animation:bagItemIn .45s both}
+.bag-item:nth-of-type(2){animation-delay:.04s}
+.bag-item:nth-of-type(3){animation-delay:.08s}
+.bag-item:nth-of-type(4){animation-delay:.12s}
+@keyframes bagItemIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+.bag-qty button{transition:background .2s,color .2s,transform .2s}
+.bag-qty button:hover{background:var(--black);color:#fff}
+.bag-qty button:active{transform:scale(.88)}
+.bag-price .remove{cursor:pointer;transition:color .2s,transform .2s}
+.bag-price .remove:hover{color:var(--black);transform:translateX(-2px)}
+.bag-checkout{position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s,background .25s}
+.bag-checkout:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(255,90,31,.22)}
+.bag-checkout span{display:inline-block;transition:transform .25s}
+.bag-checkout:hover span{transform:translate(4px,-2px)}
+.bag-toast{position:fixed;left:50%;bottom:26px;z-index:20;transform:translate(-50%,18px);opacity:0;pointer-events:none;background:var(--black);color:var(--paper);padding:15px 22px;border-left:3px solid var(--orange);font-size:9px;font-weight:900;letter-spacing:1.2px;box-shadow:0 12px 35px rgba(0,0,0,.18);transition:opacity .25s,transform .25s}
+.bag-toast.show{opacity:1;transform:translate(-50%,0)}
+.bag-progress-track i{position:relative}
+.bag-progress-track i:after{content:"";position:absolute;inset:0;background:rgba(255,255,255,.25);animation:bagShimmer 2.4s linear infinite}
+@keyframes bagShimmer{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
+@media(prefers-reduced-motion:reduce){.bag-item,.bag-progress-track i:after{animation:none}.bag-qty button,.bag-checkout,.bag-toast{transition:none}}
+@media(max-width:760px){.bag-toast{width:calc(100% - 36px);text-align:center;bottom:18px}}
